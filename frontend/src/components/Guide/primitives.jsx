@@ -73,7 +73,7 @@ export function A({ children, href, onClick }) {
     return (
       <button
         onClick={onClick}
-        className="text-[#58a6ff] hover:underline underline-offset-2 inline align-baseline"
+        className="text-[#58a6ff] underline underline-offset-2 decoration-[#58a6ff]/60 hover:decoration-[#58a6ff] inline align-baseline"
       >
         {children}
       </button>
@@ -81,19 +81,16 @@ export function A({ children, href, onClick }) {
   }
   return (
     <a href={href} target="_blank" rel="noopener noreferrer"
-      className="text-[#58a6ff] hover:underline underline-offset-2">
+      className="text-[#58a6ff] underline underline-offset-2 decoration-[#58a6ff]/60 hover:decoration-[#58a6ff]">
       {children}
     </a>
   );
 }
 
-// Inline code — matches the existing app's compact inline-code style.
+// Inline term — italic, inherits parent color. No quotes — add them at the
+// text level when they help.
 export function Code({ children }) {
-  return (
-    <code className="font-mono text-[0.86em] px-[5px] py-[1px] rounded bg-[#161b22] border border-[#30363d] text-[#e6edf3] whitespace-nowrap">
-      {children}
-    </code>
-  );
+  return <em>{children}</em>;
 }
 
 // ───────── callouts ─────────
@@ -149,6 +146,76 @@ export function Note({ children, title, tone = 'default' }) {
   );
 }
 
+// ───────── Note v2 ─────────
+// Deeper, more saturated palette. Single-colour text + icon (no separate title
+// colour), matching the AgentScope-style banner the design lead requested.
+
+const NOTE_V2_VARIANTS = {
+  info:    { bg: '#101d3b', border: '#1f398a', accent: '#93c5fd' },
+  success: { bg: '#0a2e1c', border: '#166534', accent: '#86efac' },
+  warning: { bg: '#2b0a1f', border: '#9f1239', accent: '#fda4af' },
+  error:   { bg: '#2b0a0a', border: '#991b1b', accent: '#fca5a5' },
+};
+
+const NOTE_V2_ICONS = {
+  info: {
+    viewBox: '0 0 14 14',
+    mode: 'fill',
+    d: 'M7 1.3C10.14 1.3 12.7 3.86 12.7 7C12.7 10.14 10.14 12.7 7 12.7C5.48908 12.6974 4.0408 12.096 2.97241 11.0276C1.90403 9.9592 1.30264 8.51092 1.3 7C1.3 3.86 3.86 1.3 7 1.3ZM7 0C3.14 0 0 3.14 0 7C0 10.86 3.14 14 7 14C10.86 14 14 10.86 14 7C14 3.14 10.86 0 7 0ZM8 3H6V8H8V3ZM8 9H6V11H8V9Z',
+  },
+  success: {
+    viewBox: '0 0 14 14',
+    mode: 'fill',
+    d: 'M7 1.3C10.14 1.3 12.7 3.86 12.7 7C12.7 10.14 10.14 12.7 7 12.7C5.48908 12.6974 4.0408 12.096 2.97241 11.0276C1.90403 9.9592 1.30264 8.51092 1.3 7C1.3 3.86 3.86 1.3 7 1.3ZM7 0C3.14 0 0 3.14 0 7C0 10.86 3.14 14 7 14C10.86 14 14 10.86 14 7C14 3.14 10.86 0 7 0ZM6.2 10.05L3.2 7.05L4.1 6.15L6.2 8.25L9.9 4.55L10.8 5.45L6.2 10.05Z',
+  },
+  // Heroicons-style exclamation triangle (outline).
+  warning: {
+    viewBox: '0 0 24 24',
+    mode: 'stroke',
+    d: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
+  },
+  error: {
+    viewBox: '0 0 14 14',
+    mode: 'fill',
+    d: 'M7 1.3C10.14 1.3 12.7 3.86 12.7 7C12.7 10.14 10.14 12.7 7 12.7C5.48908 12.6974 4.0408 12.096 2.97241 11.0276C1.90403 9.9592 1.30264 8.51092 1.3 7C1.3 3.86 3.86 1.3 7 1.3ZM7 0C3.14 0 0 3.14 0 7C0 10.86 3.14 14 7 14C10.86 14 14 10.86 14 7C14 3.14 10.86 0 7 0ZM5.7 4.3L4.3 5.7L5.6 7L4.3 8.3L5.7 9.7L7 8.4L8.3 9.7L9.7 8.3L8.4 7L9.7 5.7L8.3 4.3L7 5.6L5.7 4.3Z',
+  },
+};
+
+export function NoteV2({ children, title, tone = 'info' }) {
+  const v = NOTE_V2_VARIANTS[tone] || NOTE_V2_VARIANTS.info;
+  const icon = NOTE_V2_ICONS[tone];
+  const stroked = icon?.mode === 'stroke';
+  return (
+    <div
+      className="my-4 rounded-[8px] border px-4 py-3 flex gap-3"
+      style={{ backgroundColor: v.bg, borderColor: v.border, color: v.accent }}
+    >
+      {icon && (
+        <svg
+          className="shrink-0 mt-[5px]"
+          width={stroked ? 16 : 14}
+          height={stroked ? 16 : 14}
+          viewBox={icon.viewBox}
+          fill={stroked ? 'none' : 'currentColor'}
+          stroke={stroked ? 'currentColor' : undefined}
+          strokeWidth={stroked ? 2 : undefined}
+          strokeLinecap={stroked ? 'round' : undefined}
+          strokeLinejoin={stroked ? 'round' : undefined}
+          fillRule={stroked ? undefined : 'evenodd'}
+          clipRule={stroked ? undefined : 'evenodd'}
+          aria-label={tone}
+        >
+          <path d={icon.d} />
+        </svg>
+      )}
+      <div className="flex-1 min-w-0 text-[14.5px] leading-[1.65]">
+        {title && <div className="font-semibold mb-0.5 leading-[1.5]">{title}</div>}
+        <div>{children}</div>
+      </div>
+    </div>
+  );
+}
+
 // ───────── tables / lists ─────────
 
 export function Steps({ children }) {
@@ -186,22 +253,107 @@ export function Scenario({ when, then }) {
   );
 }
 
-export function KV({ label, children }) {
+const KV_COLORS = {
+  rowBg:     '#0a0b0e',
+  valueBg:   '#14161c',
+  headerBg:  '#1d2027',
+  border:    '#dbdce0',
+  rowBorder: '#3a3f48',
+  text:      '#e5e7eb',
+  highlight: '#3192e9',
+};
+
+export function KVList({ children }) {
   return (
-    <div className="flex flex-col sm:flex-row gap-1 sm:gap-4 py-2.5 border-b border-[#21262d] last:border-b-0">
-      <div className="sm:w-[160px] shrink-0 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#8b949e] pt-[2px]">
-        {label}
-      </div>
-      <div className="flex-1 text-[14.5px] text-[#c9d1d9] leading-[1.65]">{children}</div>
+    <div
+      className="my-4 overflow-hidden"
+      style={{
+        border: `1px solid ${KV_COLORS.border}`,
+        borderRadius: 12,
+        backgroundColor: KV_COLORS.rowBg,
+      }}
+    >
+      <table
+        className="w-full [&_tr:last-child_td]:border-b-0"
+        style={{ borderCollapse: 'separate', borderSpacing: 0, tableLayout: 'fixed' }}
+      >
+        <tbody>{children}</tbody>
+      </table>
     </div>
   );
 }
-export function KVList({ children }) {
+
+export function KVHeader({ label, children }) {
   return (
-    <div className="my-4 rounded-[6px] border border-[#30363d] bg-[#0d1117] px-4">
-      {children}
-    </div>
+    <tr>
+      <td
+        style={{
+          padding: '14px 20px',
+          width: '34%',
+          verticalAlign: 'top',
+          color: KV_COLORS.text,
+          fontSize: '14.5px',
+          fontWeight: 600,
+          backgroundColor: KV_COLORS.headerBg,
+          borderBottom: `1px solid ${KV_COLORS.rowBorder}`,
+        }}
+      >
+        {label}
+      </td>
+      <td
+        style={{
+          padding: '14px 20px',
+          verticalAlign: 'top',
+          color: KV_COLORS.text,
+          fontSize: '14.5px',
+          fontWeight: 600,
+          lineHeight: 1.65,
+          backgroundColor: KV_COLORS.headerBg,
+          borderBottom: `1px solid ${KV_COLORS.rowBorder}`,
+        }}
+      >
+        {children}
+      </td>
+    </tr>
   );
+}
+
+export function KV({ label, children }) {
+  return (
+    <tr>
+      <td
+        style={{
+          padding: '14px 20px',
+          width: '34%',
+          verticalAlign: 'top',
+          color: KV_COLORS.text,
+          fontSize: '14.5px',
+          fontWeight: 500,
+          backgroundColor: KV_COLORS.rowBg,
+          borderBottom: `1px solid ${KV_COLORS.rowBorder}`,
+        }}
+      >
+        {label}
+      </td>
+      <td
+        style={{
+          padding: '14px 20px',
+          verticalAlign: 'top',
+          color: KV_COLORS.text,
+          fontSize: '14.5px',
+          lineHeight: 1.65,
+          backgroundColor: KV_COLORS.valueBg,
+          borderBottom: `1px solid ${KV_COLORS.rowBorder}`,
+        }}
+      >
+        {children}
+      </td>
+    </tr>
+  );
+}
+
+export function Hi({ children }) {
+  return <span style={{ color: KV_COLORS.highlight }}>{children}</span>;
 }
 
 // ───────── screenshot ─────────

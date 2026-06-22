@@ -1,4 +1,4 @@
-import { H1, H2, H3, Lead, P, UL, OL, LI, A, Code, Note, Screenshot, KVList, KV } from '../primitives';
+import { H1, H2, H3, Lead, P, UL, OL, LI, A, Code, NoteV2, Screenshot, KVList, KV } from '../primitives';
 
 export const toc = [
   { id: 'get-token',         level: 2, label: 'Get an API token' },
@@ -27,12 +27,12 @@ export default function SetupApiToken({ onNavigate }) {
         into <A href="https://emergent.sh">emergent.sh</A>. You can copy it
         directly from your browser’s built-in inspector while signed in.
       </P>
-      <Note tone="warning" title="Treat the token like a password">
+      <NoteV2 tone="warning" title="Treat the token like a password">
         Anyone with this token can act on your behalf on the platform — make
         API calls, spend credits, read data. Only paste it into this app’s
         Settings. If you suspect a token has leaked, sign out and back in to
         rotate it.
-      </Note>
+      </NoteV2>
 
       <H3 id="token-step-1">Sign in to emergent.sh</H3>
       <P>
@@ -83,11 +83,8 @@ export default function SetupApiToken({ onNavigate }) {
       <P>
         At the top of the Network tab there’s a small text input — the filter
         bar (often labeled <em>Filter</em> or shown with a magnifying-glass
-        icon). Type:
+        icon). Type <Code>details</Code>.
       </P>
-      <Note tone="info">
-        <Code>details</Code>
-      </Note>
       <P>
         This narrows the list to just the requests we care about. With the
         filter still in place, <strong className="text-[#e6edf3]">reload the
@@ -115,9 +112,9 @@ export default function SetupApiToken({ onNavigate }) {
         <em>Response Headers</em> until you reach <em>Request Headers</em>.
         Inside that section look for a line that starts with:
       </P>
-      <Note tone="info" title="What you’re looking for">
+      <NoteV2 tone="info" title="What you’re looking for">
         <Code>authorization:</Code> <Code>Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</Code>
-      </Note>
+      </NoteV2>
       <P>
         The actual token is the long jumble of letters, numbers, dots, and
         dashes that comes after the word <Code>Bearer</Code>. It’s usually
@@ -130,19 +127,19 @@ export default function SetupApiToken({ onNavigate }) {
         <LI>Select <strong className="text-[#e6edf3]">only the part after the word "Bearer "</strong> — don’t include the word "Bearer" itself or the space that follows it.</LI>
         <LI>Copy it (<Code>Cmd</Code> + <Code>C</Code> on Mac, <Code>Ctrl</Code> + <Code>C</Code> on Windows).</LI>
       </OL>
-      <Note tone="critical" title="Don’t include 'Bearer '">
+      <NoteV2 tone="error" title="Don’t include 'Bearer '">
         If you copy the word <Code>Bearer</Code> along with the token, the app
         will treat it as part of the token and reject every request as
         unauthorized. Select carefully, starting at the first character{' '}
         <em>after</em> the space.
-      </Note>
-      <Note tone="info" title="Environment-specific">
+      </NoteV2>
+      <NoteV2 tone="info" title="Environment-specific">
         Tokens are environment-specific. A token from <Code>dev</Code> only works
         on dev; same for any ephemeral environment. If you’re about to operate
         against <Code>prod</Code>, repeat these steps while signed in to the
         production emergent.sh — and double-check the environment dropdown in
         the sidebar matches before you take any action.
-      </Note>
+      </NoteV2>
 
       <H2 id="paste-token">Paste it into Settings</H2>
       <OL>
@@ -151,11 +148,11 @@ export default function SetupApiToken({ onNavigate }) {
         <LI>The pill next to the field flips from <strong className="text-[#f85149]">Not set</strong> to <strong className="text-[#3fb950]">Set</strong>. That same indicator stays visible in the sidebar from now on.</LI>
       </OL>
       <Screenshot name="setup-paste-settings" caption="Settings page with the API Token input filled in, showing the 'Set' status pill in the bottom of the sidebar." />
-      <Note tone="warning">
+      <NoteV2 tone="warning">
         Tokens are stored in your browser only. If you’re on a shared computer,
         clear the token before walking away — re-open Settings and delete the
         value.
-      </Note>
+      </NoteV2>
 
       <P>
         With your token saved, you’re ready for the main workflow. Continue to{' '}
