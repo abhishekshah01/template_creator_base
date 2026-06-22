@@ -1,4 +1,4 @@
-import { H1, H2, H3, Lead, P, UL, OL, LI, A, Code, Note, Screenshot, Steps, Step, KVList, KV } from '../primitives';
+import { H1, H2, H3, Lead, P, UL, OL, LI, A, Code, Note, NoteV2, Screenshot, Steps, Step, KVList, KV } from '../primitives';
 
 export const toc = [
   { id: 'what-is',           level: 2, label: 'What a config does' },
@@ -107,12 +107,12 @@ export default function CategoryConfigs({ onNavigate }) {
         <strong className="text-[#e6edf3]"> MODIFIED</strong> so you can spot
         what you’ve changed.
       </P>
-      <Note tone="caution">
+      <NoteV2 tone="warning">
         If a variable looks unfamiliar — say a custom <Code>WEBHOOK_SECRET</Code> for the
         source customer’s integration — leave it unchecked. The cost of shipping
         a real secret in a template is much higher than the cost of asking a
         new user to set their own.
-      </Note>
+      </NoteV2>
 
       <H3 id="register-summary">Generate the summary</H3>
       <P>

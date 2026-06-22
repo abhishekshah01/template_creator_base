@@ -46,7 +46,11 @@ export default function GuideLayout({ breadcrumb, toc, next, onNavigate, childre
   return (
     <div className="flex gap-10 max-w-[1100px] mx-auto">
       {/* Center column */}
-      <div ref={contentRef} className="flex-1 min-w-0 max-w-[720px]">
+      <div
+        ref={contentRef}
+        className="flex-1 min-w-0 max-w-[800px] px-14 py-12 rounded-[20px]"
+        style={{ backgroundColor: '#000000' }}
+      >
         {breadcrumb && (
           <nav className="flex items-center gap-1.5 text-[13px] text-[#8b949e] mb-5">
             <button

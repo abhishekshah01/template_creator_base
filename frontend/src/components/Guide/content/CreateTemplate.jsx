@@ -1,4 +1,4 @@
-import { H1, H2, H3, Lead, P, UL, OL, LI, A, Code, Note, Screenshot, Steps, Step, Scenarios, Scenario, KVList, KV } from '../primitives';
+import { H1, H2, H3, Lead, P, UL, OL, LI, A, Code, Note, NoteV2, Screenshot, Steps, Step, Scenarios, Scenario, KVList, KV } from '../primitives';
 
 export const toc = [
   { id: 'overview',          level: 2, label: 'Overview' },
@@ -99,12 +99,12 @@ export default function CreateTemplate({ onNavigate }) {
           workflow continues automatically. No further action needed.
         </KV>
       </KVList>
-      <Note tone="warning">
+      <NoteV2 tone="warning">
         If the resume takes longer than 60 seconds the banner keeps spinning
         ("Taking longer than expected — hang tight..."). Most resumes finish by
         90s. If it’s still going past two minutes, the pod is unhealthy — note
         the job ID and ping engineering.
-      </Note>
+      </NoteV2>
 
       <H3 id="step-1-errors">Common errors</H3>
       <KVList>
@@ -182,11 +182,11 @@ export default function CreateTemplate({ onNavigate }) {
         <LI><strong className="text-[#e6edf3]">Retry Deploy</strong> — kicks off a new attempt. No additional credit charge if a previous attempt succeeded; the first-deploy 50-credit charge only happens once per job.</LI>
         <LI><strong className="text-[#e6edf3]">Skip</strong> — moves on to Step 3 without a live URL. Pick this if you intentionally don’t need a working deploy to template.</LI>
       </UL>
-      <Note tone="caution">
+      <NoteV2 tone="warning">
         If deploys keep failing on the same phase, take a screenshot of the
         error and post it in the support channel along with the job ID. Don’t
         retry indefinitely — each Build phase has a real cost in compute time.
-      </Note>
+      </NoteV2>
 
       <H2 id="step-3">Step 3 — Clear Database Collections</H2>
       <P>
@@ -221,13 +221,13 @@ export default function CreateTemplate({ onNavigate }) {
         <LI><Code>webhook</Code>, <Code>integration</Code>, <Code>preference</Code>, <Code>meta</Code>, <Code>field</Code></LI>
         <LI><Code>policy</Code>, <Code>policies</Code></LI>
       </UL>
-      <Note tone="caution">
+      <NoteV2 tone="warning">
         The highlight is a hint, not a verdict. Some apps genuinely store seed
         data in a <Code>roles</Code> collection that you <em>want</em> in the
         template; others put auth tokens in a collection called <Code>sessions</Code>{' '}
         that doesn’t match the keyword list at all. Always preview before
         deleting.
-      </Note>
+      </NoteV2>
       <P>
         Our overall philosophy: bias toward deleting. A template that ships with
         too little data is recoverable — you can seed it. A template that ships
@@ -255,11 +255,11 @@ export default function CreateTemplate({ onNavigate }) {
         <LI>Click <strong className="text-[#e6edf3]">Delete Selected</strong>. A confirmation dialog summarizes what’s about to happen.</LI>
         <LI>Confirm. The dropped rows update with a small status indicator next to each name.</LI>
       </OL>
-      <Note tone="warning">
+      <NoteV2 tone="warning">
         Deletions are immediate and irreversible from this tool. If you delete
         the wrong collection, your only recovery path is restoring from the
         platform’s automatic backup — talk to engineering.
-      </Note>
+      </NoteV2>
 
       <H3 id="step-3-mongosh">The read-only Mongo console</H3>
       <P>
@@ -293,12 +293,12 @@ export default function CreateTemplate({ onNavigate }) {
         seconds</strong>. While it’s happening, the Step 4 status row reads
         "Pausing job and triggering restic backup..."
       </P>
-      <Note tone="warning">
+      <NoteV2 tone="warning">
         Pausing is destructive in one sense: the pod goes to sleep, so the live
         URL from Step 2 stops working until the job is resumed. That’s fine —
         templates ship without live deployments anyway. But don’t pause if
         you’re still iterating on the source job.
-      </Note>
+      </NoteV2>
 
       <H3 id="step-4-create">What "create template" does</H3>
       <P>
@@ -328,13 +328,13 @@ export default function CreateTemplate({ onNavigate }) {
         <LI>Truncated log output from the sanitization run — handy when you want to confirm what was scrubbed.</LI>
       </UL>
       <Screenshot name="create-step4-success" caption="Step 4 complete: both substeps green, GCS path displayed, log output below." />
-      <Note tone="caution">
+      <NoteV2 tone="warning">
         If Step 4 fails or times out, <strong className="text-[#e6edf3]">don’t blindly
         retry</strong>. Read the log output first — it usually contains the
         actual failure (VM unreachable, snapshot not found, etc.). Common
         recovery is: resume the job, fix whatever was off, and re-run from the
         appropriate step.
-      </Note>
+      </NoteV2>
 
       <H2 id="next-steps">Next steps</H2>
       <P>
